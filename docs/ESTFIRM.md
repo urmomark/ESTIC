@@ -2,6 +2,18 @@
 
 Sama rakendus mis ESTIC; domeenil `estfirm.ee` on avaleheks firmaotsing (`proxy.ts` suunab `/` → `/ettevotted`, päis näitab ESTFIRM brändi). ESTICus on sama otsing aadressil `/ettevotted` ja firmad tulevad välja ka tavaotsingus.
 
+## Kiireim käivitus ühes serveris (täna)
+
+1. Pane estfirm.ee ja www.estfirm.ee A-kirjed serveri IP-le.
+2. Serveris (Ubuntu 22/24, root):
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/urmomark/ESTIC/estfirm/deploy/scripts/install-single.sh -o install.sh
+   sudo DOMAIN=estfirm.ee EMAIL=sinu@aadress.ee bash install.sh
+   ```
+3. Skript paigaldab PostgreSQL-i, Node.js-i, nginx-i ja HTTPS-i, ehitab rakenduse, laeb Äriregistri avaandmed ja seab need iga päev kell 05:00 uuenema (`systemctl list-timers`).
+
+Hiljem saab sama rakenduse viia 7 serveri peale (docs/PAIGALDUS.md).
+
 ## Mis on firma lehel
 
 | Plokk | Allikas | Uuendus |
