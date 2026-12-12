@@ -1,0 +1,12 @@
+# Kohalik arenduskeskkond: PostgreSQL 16
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: estic
+      POSTGRES_PASSWORD: estic
+      POSTGRES_DB: estic
+    ports: ["5432:5432"]
+    volumes: [estic-db:/var/lib/postgresql/data]
+volumes:
+  estic-db:

@@ -1,0 +1,50 @@
+{
+  "name": "estic",
+  "version": "0.1.0",
+  "description": "ESTIC.EE – Eesti oma Wiki (MVP)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "tsx --env-file=.env scripts/migrate.ts",
+    "db:seed": "tsx --env-file=.env scripts/seed.ts",
+    "db:admin": "tsx --env-file=.env scripts/create-admin.ts",
+    "db:backup": "bash scripts/backup.sh",
+    "crawl": "tsx --env-file=.env scripts/crawl.ts",
+    "import:companies": "tsx --env-file=.env scripts/import-companies.ts",
+    "weather:update": "tsx --env-file=.env scripts/update-weather.ts",
+    "prices:update": "tsx --env-file=.env scripts/update-prices.ts",
+    "fixture": "tsx scripts/fixture-site.ts",
+    "news:update": "tsx --env-file=.env scripts/update-news.ts"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "diff": "^9.0.0",
+    "marked": "^18.4.1",
+    "next": "^16.5.1",
+    "node-html-parser": "^9.0.20",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.18.2",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.9"
+  }
+}

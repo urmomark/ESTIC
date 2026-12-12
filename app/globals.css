@@ -1,0 +1,139 @@
+:root {
+  --bg: #ffffff; --fg: #111111; --muted: #5a6470; --line: #e1e5ea; --soft: #f5f7fa;
+  --brand: #0072ce; --brand-dark: #00539a; --accent: #0072ce; --flag-blue: #0072ce; --flag-black: #000000; --warn: #a15c00; --err: #b3261e;
+  --radius: 10px; --max: 1080px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg); background: var(--bg); line-height: 1.55;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111418; --fg: #e8ebef; --muted: #a4adb8; --line: #2a3038; --soft: #1a1f25; --brand: #4da3ff; --brand-dark: #80bdff; --accent: #4da3ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--brand); text-underline-offset: 2px; }
+a:hover { color: var(--brand-dark); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--fg); color: var(--bg); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: .5rem; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1rem; }
+/* Eesti lipu värvid: sinine, must, valge */
+header.site { border-top: 6px solid var(--flag-blue); box-shadow: inset 0 6px 0 var(--flag-black); padding-top: 6px; border-bottom: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { header.site { box-shadow: inset 0 6px 0 #ffffff; } }
+header.site .wrap { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding-top: .6rem; padding-bottom: .6rem; }
+.logo { font-weight: 800; font-size: 1.35rem; text-decoration: none; color: var(--fg); letter-spacing: -.02em; }
+.logo span { color: var(--flag-blue); }
+header.site nav { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .95rem; margin-left: auto; }
+header.site nav a { text-decoration: none; }
+main { padding: 1.25rem 0 3rem; min-height: 60vh; }
+footer.site { border-top: 4px solid var(--flag-blue); background: var(--flag-black); color: #d9dde2; color: var(--muted); font-size: .9rem; padding: 1.5rem 0; }
+footer.site nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: .2rem 0 .8rem; }
+h2 { font-size: 1.3rem; margin: 1.6rem 0 .6rem; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+
+/* Otsinguväli */
+form.search { display: flex; gap: .5rem; width: 100%; }
+form.search input[type=search] { flex: 1; min-width: 0; font-size: 1.1rem; padding: .7rem 1rem; border: 2px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); }
+form.search input[type=search]:focus { border-color: var(--brand); outline: none; }
+.hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+.hero .logo { font-size: 3rem; }
+.hero form.search { max-width: 640px; margin: 1rem auto .5rem; }
+.tabs { display: flex; gap: 1rem; border-bottom: 1px solid var(--line); margin: .8rem 0 1rem; overflow-x: auto; }
+.tabs a { padding: .4rem 0; text-decoration: none; color: var(--muted); white-space: nowrap; }
+.tabs a[aria-current=page] { color: var(--brand); border-bottom: 3px solid var(--brand); font-weight: 600; }
+
+/* Nupud ja vormid */
+button, .btn { font: inherit; padding: .55rem 1.1rem; border-radius: 999px; border: 0; background: var(--brand); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .btn:hover { background: var(--brand-dark); color: #fff; }
+button.secondary, .btn.secondary { background: var(--soft); color: var(--fg); border: 1px solid var(--line); }
+button.danger { background: var(--err); }
+label { display: block; font-weight: 600; margin: .9rem 0 .25rem; }
+input[type=text], input[type=email], input[type=password], input[type=url], input[type=number], select, textarea {
+  width: 100%; font: inherit; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg);
+}
+textarea { min-height: 8rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; }
+.hint { font-weight: 400; color: var(--muted); font-size: .88rem; margin: .15rem 0 0; }
+fieldset { border: 1px solid var(--line); border-radius: var(--radius); margin: 1rem 0; }
+.checks label { display: inline-flex; gap: .35rem; font-weight: 400; margin: .2rem 1rem .2rem 0; }
+.inline { display: inline; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+
+.flash { padding: .7rem 1rem; border-radius: 8px; margin: 0 0 1rem; }
+.flash-err { background: #fde8e7; color: #6d1410; border: 1px solid #f4b5b0; }
+.flash-ok { background: #e3f6ec; color: #0d4d33; border: 1px solid #a9dfc3; }
+
+/* Kaardid ja ruudustik */
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; background: var(--bg); }
+.card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.answer { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--soft); }
+.answer h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.answer .label { text-transform: uppercase; font-size: .75rem; letter-spacing: .06em; color: var(--accent); font-weight: 700; }
+.layout2 { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .layout2 { grid-template-columns: minmax(0, 1fr) 300px; } }
+
+/* Tulemused */
+ol.results { list-style: none; padding: 0; margin: 0; }
+ol.results li { margin: 0 0 1.3rem; }
+.result-url { color: var(--accent); font-size: .85rem; word-break: break-all; }
+.result-title { font-size: 1.15rem; display: inline-block; margin: .1rem 0; }
+.result-meta { font-size: .85rem; color: var(--muted); }
+.result-actions { font-size: .8rem; }
+mark { background: #fff2a8; color: inherit; padding: 0 .1em; border-radius: 2px; }
+@media (prefers-color-scheme: dark) { mark { background: #5a4d00; } }
+
+/* Uudised (avalehe voog) */
+.news { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.news a.item { display: block; border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; text-decoration: none; color: var(--fg); background: var(--bg); }
+.news a.item:hover { border-color: var(--brand); }
+.news .src { color: var(--muted); font-size: .8rem; }
+.news .t { font-weight: 650; margin: .2rem 0; }
+
+/* Ilm */
+.wx { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.wx .c { border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .8rem; }
+.wx .t { font-size: 1.5rem; font-weight: 700; }
+
+/* Tabelid */
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--soft); }
+.table-wrap { overflow-x: auto; }
+.badge { display: inline-block; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+.badge.ok { background: #e3f6ec; color: #0d4d33; border-color: #a9dfc3; }
+.badge.warn { background: #fff4e0; color: #6a3d00; border-color: #f0cf96; }
+.badge.err { background: #fde8e7; color: #6d1410; border-color: #f4b5b0; }
+
+/* Artikkel */
+.article-head { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.article-tools { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; margin: .4rem 0 .8rem; }
+.intro { font-size: 1.1rem; }
+.toc { border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; background: var(--soft); font-size: .95rem; }
+.toc ol { margin: .3rem 0 0; padding-left: 1.2rem; }
+.toc .l3 { margin-left: 1rem; }
+.prose { overflow-wrap: anywhere; }
+.prose sup.ref a { text-decoration: none; font-size: .78em; }
+ol.refs li:target { background: #fff2a8; }
+@media (prefers-color-scheme: dark) { ol.refs li:target { background: #3d3500; } }
+.notice { border: 1px dashed var(--warn); border-radius: var(--radius); padding: .8rem 1rem; background: #fffaf0; color: #5a3500; }
+@media (prefers-color-scheme: dark) { .notice { background: #2a2210; color: #f3d9a4; } .flash-err { background: #3b1715; color: #ffd3cf; } .flash-ok { background: #0f2e22; color: #c6f0dc; } }
+
+/* Diff */
+.diff { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem; overflow-wrap: anywhere; }
+.diff ins { background: #d7f5dd; text-decoration: none; }
+.diff del { background: #fbd7d5; }
+@media (prefers-color-scheme: dark) { .diff ins { background: #18452a; } .diff del { background: #4d1d1a; } }
+
+.admin-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.admin-nav a { padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .9rem; }
+.admin-nav a[aria-current=page] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.pager { display: flex; gap: 1rem; margin-top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+footer.site a { color: #8cc4ff; }
+footer.site .small, footer.site p { color: #b9c0c8; }
+aside .card + .card { margin-top: 1rem; }
+.card > h2:first-child { margin-top: 0; }
+a.c { text-decoration: none; color: var(--fg); }
+a.c[aria-current=page] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
