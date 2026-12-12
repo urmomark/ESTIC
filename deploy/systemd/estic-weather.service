@@ -1,0 +1,11 @@
+# CRAWL1: /etc/systemd/system/estic-weather.service
+[Unit]
+Description=ESTIC ilmaprognooside uuendus
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=estic
+WorkingDirectory=/srv/estic
+EnvironmentFile=/srv/estic/.env
+ExecStart=/usr/bin/npm run weather:update

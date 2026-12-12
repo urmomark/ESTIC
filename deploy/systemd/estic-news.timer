@@ -1,0 +1,11 @@
+# CRAWL1: /etc/systemd/system/estic-news.timer   (sudo systemctl enable --now estic-news.timer)
+[Unit]
+Description=ESTIC uudiste uuendus (ajastus)
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

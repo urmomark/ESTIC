@@ -1,0 +1,22 @@
+# APP1, APP2: /etc/systemd/system/estic-web.service
+[Unit]
+Description=ESTIC veeb (Next.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=estic
+WorkingDirectory=/srv/estic
+EnvironmentFile=/srv/estic/.env
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/estic/.next
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+# DB2: /etc/systemd/system/estic-backup.service
+[Unit]
+Description=ESTIC andmebaasi varukoopia
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=estic
+WorkingDirectory=/srv/estic
+EnvironmentFile=/srv/estic/.env
+ExecStart=/usr/bin/npm run db:backup

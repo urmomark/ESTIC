@@ -1,0 +1,7 @@
+# Lisa DB1 faili /etc/postgresql/16/main/pg_hba.conf (ainult privaatvõrgu aadressid, ainult SSL)
+hostssl estic        estic       10.0.0.11/32   scram-sha-256   # APP1
+hostssl estic        estic       10.0.0.12/32   scram-sha-256   # APP2
+hostssl estic        estic       10.0.0.31/32   scram-sha-256   # CRAWL1
+hostssl estic        estic       10.0.0.32/32   scram-sha-256   # CRAWL2
+hostssl estic        estic       10.0.0.22/32   scram-sha-256   # DB2 (pg_dump)
+hostssl replication  replicator  10.0.0.22/32   scram-sha-256   # DB2 replika

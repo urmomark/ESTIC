@@ -3,6 +3,7 @@
 Eesti veebi otsingumootor ja portaal: ESTICbot roomib .ee veebi, otsing näitab veebitulemusi koos vastuskastidega (entsüklopeedia, ilm, toiduhinnad, ettevõtted), avalehel on head uudised (ilma poliitikata), ilm ja päeva soodsaimad hinnad. Entsüklopeedia artiklid on allikaviidetega ja läbivad toimetaja ülevaatuse.
 
 - Arhitektuur, andmemudel ja riskid: [docs/ARHITEKTUUR.md](docs/ARHITEKTUUR.md)
+- **Paigaldus 7 serverile:** [docs/PAIGALDUS.md](docs/PAIGALDUS.md)
 - **Õiguslik kontrollpunkt enne päris andmeid:** [docs/OIGUSLIK_KONTROLLPUNKT.md](docs/OIGUSLIK_KONTROLLPUNKT.md)
 
 ## Nõuded
@@ -56,6 +57,8 @@ npm run build && npm run start      # port 3000, pane ette HTTPS pöördproksi (
 0 6 * * *     cd /srv/estic && npm run prices:update
 30 3 * * *    cd /srv/estic && npm run db:backup
 ```
+
+Algaadressid Common Crawlist: `npm run seed:commoncrawl -- --pages 50 --per-host 20` (või `--file urlid.txt`).
 
 Roomik jookseb pidevalt eraldi teenusena (systemd), nt `npm run crawl -- --workers 8 --max 1000000`. Kogu .ee veeb on miljoneid lehti: selleks on vaja eraldi serverit (soovitus alguseks 8 vCPU, 32 GB RAM, 1 TB SSD) ning hiljem eraldi otsinguklastrit.
 
@@ -132,6 +135,6 @@ proxy.ts             CSP nonce ja turvapäised
 - Päringute piiraja on protsessipõhine (mälus).
 - Toiduhindade jaoks pole veel ühtegi päris poe andmevoogu – vaja on lepinguid või ametlikke API-sid.
 - Riigi Ilmateenistuse XML-i parser on olemas, kuid vaikimisi kasutatakse MET Norway API-t; Ilmateenistuse andmevoo URL ja tingimused tuleb üle kontrollida.
-- Common Crawli algaadresside importija on järgmine samm (praegu lisatakse algaadressid haldusvaates).
+- Common Crawli importija (`npm run seed:commoncrawl`) võtab ainult aadressid; elusa CDX API vastu pole seda veel proovitud.
 - Arutelulehti pole (etapp 2); praegu käib arutelu muudatusettepanekute ja toimetaja märkuste kaudu.
 - Õiguslikud tekstid (privaatsus, tingimused) on mustandid.

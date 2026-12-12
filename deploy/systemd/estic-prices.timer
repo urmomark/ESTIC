@@ -1,0 +1,11 @@
+# CRAWL1: /etc/systemd/system/estic-prices.timer   (sudo systemctl enable --now estic-prices.timer)
+[Unit]
+Description=ESTIC toiduhindade uuendus (ajastus)
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 Europe/Tallinn
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

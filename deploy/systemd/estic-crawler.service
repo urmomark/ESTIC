@@ -1,0 +1,22 @@
+# CRAWL1, CRAWL2: /etc/systemd/system/estic-crawler.service
+# Mõlemad serverid võtavad tööd samast PostgreSQL-i järjekorrast (FOR UPDATE SKIP LOCKED),
+# viisakuspaus domeeni kohta kehtib üle kõigi serverite.
+[Unit]
+Description=ESTICbot roomik
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=estic
+WorkingDirectory=/srv/estic
+EnvironmentFile=/srv/estic/.env
+ExecStart=/usr/bin/npm run crawl -- --workers 16 --max 100000000
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

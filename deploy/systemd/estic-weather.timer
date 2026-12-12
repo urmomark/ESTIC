@@ -1,0 +1,11 @@
+# CRAWL1: /etc/systemd/system/estic-weather.timer   (sudo systemctl enable --now estic-weather.timer)
+[Unit]
+Description=ESTIC ilmaprognooside uuendus (ajastus)
+
+[Timer]
+OnCalendar=*:05
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

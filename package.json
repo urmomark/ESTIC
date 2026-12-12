@@ -17,7 +17,8 @@
     "weather:update": "tsx --env-file=.env scripts/update-weather.ts",
     "prices:update": "tsx --env-file=.env scripts/update-prices.ts",
     "fixture": "tsx scripts/fixture-site.ts",
-    "news:update": "tsx --env-file=.env scripts/update-news.ts"
+    "news:update": "tsx --env-file=.env scripts/update-news.ts",
+    "seed:commoncrawl": "tsx --env-file=.env scripts/seed-commoncrawl.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {

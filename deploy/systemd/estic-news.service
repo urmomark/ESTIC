@@ -1,0 +1,11 @@
+# CRAWL1: /etc/systemd/system/estic-news.service
+[Unit]
+Description=ESTIC uudiste uuendus
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=estic
+WorkingDirectory=/srv/estic
+EnvironmentFile=/srv/estic/.env
+ExecStart=/usr/bin/npm run news:update

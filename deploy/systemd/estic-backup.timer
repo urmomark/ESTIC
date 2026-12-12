@@ -1,0 +1,11 @@
+# DB2: /etc/systemd/system/estic-backup.timer   (sudo systemctl enable --now estic-backup.timer)
+[Unit]
+Description=ESTIC andmebaasi varukoopia (ajastus)
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 Europe/Tallinn
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

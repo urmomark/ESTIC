@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Mitme rakendusserveri korral: sama deploymentId (nt git commit) kõigis serverites, vt docs/PAIGALDUS.md
+  ...(process.env.DEPLOYMENT_ID ? { deploymentId: process.env.DEPLOYMENT_ID } : {}),
   serverExternalPackages: ["@node-rs/argon2", "pg"],
   async headers() {
     return [
