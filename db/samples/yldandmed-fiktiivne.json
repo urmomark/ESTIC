@@ -1,0 +1,9 @@
+[
+ {"ariregistri_kood": 90000001, "nimi": "Põhjatäht Pagarid OÜ", "yldandmed": {"kmkr_nr": "EE100000001",
+   "kapitalid": [{"kapitali_suurus": 2500, "kapitali_valuuta": "EUR"}],
+   "sidevahendid": [{"liik": "WWW", "sisu": "www.example.com"}, {"liik": "EMAIL", "sisu": "mari@example.com"}],
+   "teatatud_tegevusalad": [{"emtak_kood": "10711", "emtak_tekstina": "Leiva tootmine", "on_pohitegevusala": true}]}},
+ {"ariregistri_kood": 90000002, "nimi": "Rannakivi Tarkvara AS", "yldandmed": {
+   "kapitalid": [{"kapitali_suurus": 25000, "kapitali_valuuta": "EUR"}],
+   "teatatud_tegevusalad": [{"emtak_kood": "62011", "emtak_tekstina": "Programmeerimine", "on_pohitegevusala": true}]}}
+]

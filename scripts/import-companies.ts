@@ -52,21 +52,35 @@ async function main() {
   const header = rows.shift() ?? [];
   const map = Object.fromEntries(Object.entries(COLS).map(([k, v]) => [k, idx(header, v)])) as Record<keyof typeof COLS, number>;
   if (map.registry_code < 0 || map.name < 0) { console.error("CSV-st ei leitud registrikoodi või nime veergu. Päis: " + header.join(";")); process.exit(1); }
-  let n = 0;
-  for (const r of rows) {
-    const v = (k: keyof typeof COLS) => (map[k] >= 0 ? r[map[k]]?.trim() || null : null);
-    const code = v("registry_code");
-    if (!code || !/^\d{8}$/.test(code)) continue;
+  // FIE-d (füüsilisest isikust ettevõtjad) jäetakse vaikimisi välja: nimi on eraisiku nimi ja aadress sageli kodu.
+  const includeFie = process.env.IMPORT_INCLUDE_FIE === "jah";
+  const batch: (string | null)[][] = [];
+  let n = 0, skippedFie = 0;
+  const flush = async () => {
+    if (!batch.length) return;
+    const cols = Array.from({ length: 7 }, (_, i) => batch.map((b) => b[i]));
     await pool.query(
       `INSERT INTO companies (registry_code, name, legal_form, status, address, founded_on, activity, source, source_updated_on)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,current_date)
+       SELECT c, nm, lf, st, ad, fo::date, ac, $8, current_date
+         FROM unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[]) AS t(c, nm, lf, st, ad, fo, ac)
        ON CONFLICT (registry_code) DO UPDATE SET name=EXCLUDED.name, legal_form=EXCLUDED.legal_form, status=EXCLUDED.status,
          address=EXCLUDED.address, founded_on=EXCLUDED.founded_on, activity=EXCLUDED.activity, source=EXCLUDED.source,
          source_updated_on=EXCLUDED.source_updated_on, imported_at=now()`,
-      [code, v("name"), v("legal_form"), v("status"), v("address"), toDate(v("founded_on") ?? undefined), v("activity"), source],
+      [...cols, source],
     );
-    n++;
+    n += batch.length;
+    batch.length = 0;
+  };
+  for (const r of rows) {
+    const v = (k: keyof typeof COLS) => (map[k] >= 0 ? r[map[k]]?.trim() || null : null);
+    const code = v("registry_code");
+    if (!code || !/^\d{8}$/.test(code) || !v("name")) continue;
+    if (!includeFie && /füüsilisest isikust|^fie$/i.test(v("legal_form") ?? "")) { skippedFie++; continue; }
+    batch.push([code, v("name"), v("legal_form"), v("status"), v("address"), toDate(v("founded_on") ?? undefined), v("activity")]);
+    if (batch.length >= 2000) { await flush(); if (n % 20000 === 0) console.log(`… ${n}`); }
   }
+  await flush();
+  if (skippedFie) console.log(`FIE-sid jäeti välja: ${skippedFie} (IMPORT_INCLUDE_FIE=jah lisab need)`);
   console.log(`Ettevõtteid imporditud/uuendatud: ${n}`);
 
   if (roles) {

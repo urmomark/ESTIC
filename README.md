@@ -3,6 +3,7 @@
 Eesti veebi otsingumootor ja portaal: ESTICbot roomib .ee veebi, otsing näitab veebitulemusi koos vastuskastidega (entsüklopeedia, ilm, toiduhinnad, ettevõtted), avalehel on head uudised (ilma poliitikata), ilm ja päeva soodsaimad hinnad. Entsüklopeedia artiklid on allikaviidetega ja läbivad toimetaja ülevaatuse.
 
 - Arhitektuur, andmemudel ja riskid: [docs/ARHITEKTUUR.md](docs/ARHITEKTUUR.md)
+- **ESTFIRM.EE firmaotsing:** [docs/ESTFIRM.md](docs/ESTFIRM.md)
 - **Paigaldus 7 serverile:** [docs/PAIGALDUS.md](docs/PAIGALDUS.md)
 - **Õiguslik kontrollpunkt enne päris andmeid:** [docs/OIGUSLIK_KONTROLLPUNKT.md](docs/OIGUSLIK_KONTROLLPUNKT.md)
 

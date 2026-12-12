@@ -137,3 +137,18 @@ aside .card + .card { margin-top: 1rem; }
 .card > h2:first-child { margin-top: 0; }
 a.c { text-decoration: none; color: var(--fg); }
 a.c[aria-current=page] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+
+/* Firmaotsing (estfirm.ee ja /ettevotted) */
+.firm-hero { background: linear-gradient(135deg, #0072ce 0%, #003f73 60%, #000 100%); color: #fff; border-radius: var(--radius); padding: 2.5rem 1rem 1.5rem; text-align: center; margin-bottom: 1.5rem; }
+.firm-hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 .5rem; }
+.firm-hero p { margin: 0 auto .8rem; max-width: 640px; }
+.firm-hero form.search { max-width: 720px; margin: 1.2rem auto .6rem; }
+.firm-hero form.search input[type=search] { border-color: #fff; font-size: 1.2rem; padding: .85rem 1.2rem; }
+.firm-hero form.search button { background: #000; }
+.firm-hero form.search button:hover { background: #222; }
+.firm-hero .firm-stats { color: #d6e8f8; }
+ol.firm-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .7rem; }
+a.firm-card { display: block; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; text-decoration: none; color: var(--fg); background: var(--bg); }
+a.firm-card:hover, a.firm-card:focus-visible { border-color: var(--brand); }
+.firm-name { display: block; font-size: 1.15rem; margin-bottom: .3rem; }
+.firm-meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; color: var(--muted); font-size: .92rem; }

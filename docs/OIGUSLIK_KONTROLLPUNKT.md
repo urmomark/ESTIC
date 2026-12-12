@@ -19,6 +19,8 @@ See dokument ei ole õiguslik hinnang. Enne päris andmete kogumist ja avaldamis
 3. **Isikuandmed veebiindeksis**: otsingumootor töötleb paratamatult isikuandmeid. Mis on õiguslik alus (õigustatud huvi?), kuidas tagada „õigus olla unustatud“ (eemaldustaotlus nime järgi), säilitustähtajad?
 4. **Süüteoandmed**: ESTIC ei koosta süüdimõistetute ega kahtlustatavate nimekirju. Kas ja millistel tingimustel võib entsüklopeedia artikkel kajastada avalikku kohtulahendit avaliku elu tegelase kohta? (Vt AKI juhised ja karistusandmete kustumise kord.)
 5. **Äriregistri avaandmed**: kas juhatuse liikmete nimede taasavaldamine otsingus on lubatud ja millise eesmärgi piires? Kuidas käsitleda kustutatud ettevõtteid ja ammu lõppenud rolle?
+5a. **Osanikud ja tegelikud kasusaajad**: Äriregister avaldab neid avaandmetena, kuid EL-i kohtu 22.11.2022 otsus piiras kasusaajate andmete avalikku kättesaadavust. ESTFIRM ei impordi kasusaajaid; osanike nimede kuvamiseks on vaja õiguslikku hinnangut.
+5b. **Maksuandmed**: EMTA avaldab tasutud maksud, käibe ja töötajate arvu avaandmetena. Maksuvõlgade kuvamise alus ja allikas (avalik päring, API leping) tuleb kinnitada.
 6. **Toiduhinnad**: kas poodide veebilehtedel kuvatud hindu tohib koguda? (Vaikimisi EI – ainult lepingu või avaliku API alusel.) Kas hinnavõrdlus on reklaam (võrdleva reklaami nõuded)?
 7. **Uudisvood**: kas RSS-i pealkirjade ja kokkuvõtete kuvamine koos lingiga on lubatud iga konkreetse väljaande tingimuste järgi?
 8. **Ilmaandmed**: MET Norway CC BY 4.0 nõuab viidet (jaluses olemas). Riigi Ilmateenistuse andmete kasutamisel kontrollida Keskkonnaagentuuri avaandmete tingimusi.

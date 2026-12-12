@@ -21,7 +21,13 @@ export function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  // estfirm.ee: sama rakendus, avaleheks on firmaotsing
+  const host = (request.headers.get("host") ?? "").toLowerCase();
+  const estfirm = /(^|\.)estfirm\.ee(:\d+)?$|^estfirm\.localhost(:\d+)?$/.test(host);
+  const response =
+    estfirm && request.nextUrl.pathname === "/"
+      ? NextResponse.rewrite(new URL(`/ettevotted${request.nextUrl.search}`, request.url), { request: { headers: requestHeaders } })
+      : NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);
   return response;
 }

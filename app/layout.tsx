@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { headers } from "next/headers";
 import { currentUser, hasRole } from "@/lib/auth";
+import { isEstfirmHost } from "@/lib/companies";
 import { logoutAction } from "./actions/auth";
 
 export const metadata: Metadata = {
@@ -13,13 +15,24 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
+  const estfirm = isEstfirmHost((await headers()).get("host"));
   return (
     <html lang="et">
       <body>
         <a className="skip" href="#sisu">Liigu põhisisu juurde</a>
         <header className="site">
           <div className="wrap">
-            <Link href="/" className="logo" aria-label="ESTIC avaleht">EST<span>IC</span></Link>
+            {estfirm ? (
+              <Link href="/" className="logo" aria-label="ESTFIRM avaleht">EST<span>FIRM</span></Link>
+            ) : (
+              <Link href="/" className="logo" aria-label="ESTIC avaleht">EST<span>IC</span></Link>
+            )}
+            {estfirm ? (
+              <nav aria-label="Peamenüü">
+                <Link href="/">Firmaotsing</Link>
+                <a href="https://estic.ee">ESTIC otsing</a>
+              </nav>
+            ) : (
             <nav aria-label="Peamenüü">
               <Link href="/entsuklopeedia">Entsüklopeedia</Link>
               <Link href="/uudised">Uudised</Link>
@@ -37,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/logi-sisse">Logi sisse</Link>
               )}
             </nav>
+            )}
           </div>
         </header>
         <main id="sisu" className="wrap">{children}</main>
